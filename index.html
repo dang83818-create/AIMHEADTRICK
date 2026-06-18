@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AIMHEADTRICK 1.0 - QuangKhai x ThuQuan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a12;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* ===== NỀN ĐỘNG ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 50%, #0d0d2b, #000000);
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(0, 200, 255, 0.03), transparent, rgba(255, 0, 200, 0.03), transparent);
+            animation: rotateBg 40s linear infinite;
+        }
+        
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ===== LAZE QUÉT CHÉO ===== */
+        .laser-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .laser {
+            position: absolute;
+            width: 2px;
+            height: 200%;
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 255, 0.8), rgba(255, 0, 255, 0.8), transparent);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 60px rgba(255, 0, 255, 0.4);
+            animation: laserMove 6s ease-in-out infinite alternate;
+            transform-origin: center center;
+        }
+        
+        .laser:nth-child(1) {
+            left: 20%;
+            animation-delay: 0s;
+            transform: rotate(-15deg);
+        }
+        
+        .laser:nth-child(2) {
+            left: 50%;
+            animation-delay: 2s;
+            transform: rotate(5deg);
+            height: 150%;
+            background: linear-gradient(180deg, transparent, rgba(255, 200, 0, 0.8), rgba(255, 0, 100, 0.8), transparent);
+        }
+        
+        .laser:nth-child(3) {
+            left: 80%;
+            animation-delay: 4s;
+            transform: rotate(-25deg);
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 100, 0.8), rgba(0, 100, 255, 0.8), transparent);
+        }
+        
+        @keyframes laserMove {
+            0% { transform: rotate(-20deg) scaleY(1); opacity: 0.3; }
+            50% { transform: rotate(10deg) scaleY(1.5); opacity: 1; }
+            100% { transform: rotate(-20deg) scaleY(1); opacity: 0.3; }
+        }
+        
+        /* ===== HOA ANH ĐÀO RƠI ===== */
+        .sakura-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .sakura {
+            position: absolute;
+            top: -50px;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #ffb7c5, #ff6b8a);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: sakuraFall linear infinite;
+            box-shadow: 0 0 20px rgba(255, 107, 138, 0.3);
+        }
+        
+        .sakura:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; width: 15px; height: 15px; }
+        .sakura:nth-child(2) { left: 25%; animation-duration: 11s; animation-delay: 2s; width: 25px; height: 25px; }
+        .sakura:nth-child(3) { left: 40%; animation-duration: 9s; animation-delay: 4s; width: 18px; height: 18px; }
+        .sakura:nth-child(4) { left: 55%; animation-duration: 12s; animation-delay: 1s; width: 22px; height: 22px; }
+        .sakura:nth-child(5) { left: 70%; animation-duration: 10s; animation-delay: 3s; width: 16px; height: 16px; }
+        .sakura:nth-child(6) { left: 85%; animation-duration: 13s; animation-delay: 5s; width: 20px; height: 20px; }
+        .sakura:nth-child(7) { left: 15%; animation-duration: 9.5s; animation-delay: 6s; width: 28px; height: 28px; }
+        .sakura:nth-child(8) { left: 50%; animation-duration: 10.5s; animation-delay: 7s; width: 14px; height: 14px; }
+        .sakura:nth-child(9) { left: 75%; animation-duration: 11.5s; animation-delay: 8s; width: 24px; height: 24px; }
+        .sakura:nth-child(10) { left: 92%; animation-duration: 8.5s; animation-delay: 9s; width: 19px; height: 19px; }
+        
+        @keyframes sakuraFall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+            25% { transform: translateY(25vh) rotate(90deg) scale(1.1); opacity: 0.8; }
+            50% { transform: translateY(50vh) rotate(180deg) scale(0.9); opacity: 0.7; }
+            75% { transform: translateY(75vh) rotate(270deg) scale(1.05); opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(0.8); opacity: 0; }
+        }
+        
+        /* ===== CONTAINER CHÍNH ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px 20px;
+            background: rgba(10, 10, 30, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid rgba(0, 200, 255, 0.15);
+            box-shadow: 0 0 80px rgba(0, 200, 255, 0.05), inset 0 0 80px rgba(0, 200, 255, 0.02);
+            text-align: center;
+            animation: containerGlow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes containerGlow {
+            0% { box-shadow: 0 0 40px rgba(0, 200, 255, 0.05), inset 0 0 40px rgba(0, 200, 255, 0.02); }
+            100% { box-shadow: 0 0 80px rgba(255, 0, 200, 0.08), inset 0 0 80px rgba(255, 0, 200, 0.04); }
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .header .title {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00f0ff, #ff00cc, #ffcc00, #00ff88);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease-in-out infinite alternate;
+            text-shadow: 0 0 60px rgba(0, 200, 255, 0.2);
+            letter-spacing: 4px;
+        }
+        
+        .header .subtitle {
+            font-size: 14px;
+            color: #8899bb;
+            letter-spacing: 6px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+        
+        .header .subtitle .highlight1 { color: #ffcc00; font-weight: 700; }
+        .header .subtitle .highlight2 { color: #00f0ff; font-weight: 700; }
+        
+        .header .version {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #556688;
+            background: rgba(0, 200, 255, 0.06);
+            padding: 4px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 200, 255, 0.08);
+            letter-spacing: 2px;
+        }
+        
+        /* ===== DIVIDER ===== */
+        .divider {
+            width: 80%;
+            height: 1px;
+            margin: 15px auto;
+            background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.3), rgba(255, 0, 200, 0.3), transparent);
+        }
+        
+        /* ===== NEWBUFF ===== */
+        .newbuff {
+            background: rgba(0, 200, 255, 0.04);
+            border-radius: 20px;
+            padding: 18px 15px;
+            border: 1px solid rgba(0, 200, 255, 0.08);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newbuff::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 200, 255, 0.03), transparent 60%);
+            animation: buffPulse 6s ease-in-out infinite alternate;
+        }
+        
+        @keyframes buffPulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0.6; }
+        }
+        
+        .newbuff .label {
+            font-size: 12px;
+            color: #00f0ff;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newbuff .label span {
+            color: #ffcc00;
+            font-weight: 900;
+        }
+        
+        .newbuff .content {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 30px rgba(0, 200, 255, 0.1);
+        }
+        
+        .newbuff .support {
+            font-size: 13px;
+            color: #8899bb;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newbuff .support .new1 {
+            color: #ff6b8a;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 107, 138, 0.3);
+        }
+        
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            z-index: 9999;
+            padding: 18px 35px;
+            background: linear-gradient(135deg, rgba(0, 200, 255, 0.15), rgba(255, 0, 200, 0.15));
+            backdrop-filter: blur(30px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 200, 0.3);
+            box-shadow: 0 0 60px rgba(0, 200, 255, 0.2), inset 0 0 60px rgba(0, 200, 255, 0.05);
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.8s ease;
+            opacity: 0;
+            pointer-events: none;
+            max-width: 90%;
+            min-width: 280px;
+        }
+        
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .notification .noti-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 8px;
+            animation: notiPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes notiPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        .notification .noti-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
+        }
+        
+        .notification .noti-title .highlight {
+            color: #ffcc00;
+        }
+        
+        .notification .noti-sub {
+            font-size: 13px;
+            color: #8899bb;
+            margin-top: 4px;
+            letter-spacing: 2px;
+        }
+        
+        .notification .noti-sub .new1 {
+            color: #ff6b8a;
+            font-weight: 700;
+        }
+        
+        .notification .noti-line {
+            width: 60%;
+            height: 1px;
+            margin: 10px auto;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.3), transparent);
+        }
+        
+        .notification .noti-status {
+            font-size: 12px;
+            color: #00ff88;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+        
+        /* ===== BUTTON ===== */
+        .btn-main {
+            display: inline-block;
+            padding: 14px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #00f0ff, #0077ff);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 40px rgba(0, 200, 255, 0.15);
+            width: 100%;
+        }
+        
+        .btn-main::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #00f0ff, #ff00cc, #ffcc00, #00ff88);
+            background-size: 300% 300%;
+            border-radius: 52px;
+            z-index: -1;
+            animation: gradientShift 3s ease-in-out infinite alternate;
+        }
+        
+        .btn-main:hover:not(.activated) {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 60px rgba(0, 200, 255, 0.3);
+        }
+        
+        .btn-main:active:not(.activated) {
+            transform: scale(0.95);
+        }
+        
+        .btn-main.activated {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            box-shadow: 0 0 60px rgba(0, 255, 136, 0.3);
+            cursor: default;
+            animation: btnGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes btnGlow {
+            0% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.2); }
+            100% { box-shadow: 0 0 80px rgba(0, 255, 136, 0.4); }
+        }
+        
+        .btn-main .btn-icon {
+            margin-right: 8px;
+        }
+        
+        /* ===== ADMIN ===== */
+        .admin {
+            margin-top: 20px;
+            padding: 12px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        .admin .name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+        
+        .admin .name .qk {
+            color: #ffcc00;
+            text-shadow: 0 0 30px rgba(255, 204, 0, 0.2);
+        }
+        
+        .admin .name .tq {
+            color: #00f0ff;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        }
+        
+        .admin .role {
+            font-size: 11px;
+            color: #556688;
+            letter-spacing: 3px;
+            margin-top: 2px;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        
+        .footer .copyright {
+            font-size: 12px;
+            color: #445566;
+            letter-spacing: 2px;
+        }
+        
+        .footer .copyright .qk {
+            color: #ffcc00;
+            font-weight: 700;
+        }
+        
+        .footer .copyright .tq {
+            color: #00f0ff;
+            font-weight: 700;
+        }
+        
+        .footer .copyright .icon1 { color: #ff6b8a; }
+        .footer .copyright .icon2 { color: #ffcc00; }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .container { padding: 20px 15px; border-radius: 30px; }
+            .header .title { font-size: 28px; }
+            .newbuff .content { font-size: 16px; }
+            .btn-main { padding: 12px 35px; font-size: 14px; }
+            .admin .name { font-size: 14px; }
+            .notification { padding: 15px 20px; min-width: auto; width: 90%; }
+            .notification .noti-title { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NỀN ĐỘNG ===== -->
+<div class="bg-animation"></div>
+
+<!-- ===== LAZE QUÉT CHÉO ===== -->
+<div class="laser-container">
+    <div class="laser"></div>
+    <div class="laser"></div>
+    <div class="laser"></div>
+</div>
+
+<!-- ===== HOA ANH ĐÀO RƠI ===== -->
+<div class="sakura-container">
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+    <div class="sakura"></div>
+</div>
+
+<!-- ===== NOTIFICATION (THÔNG BÁO) ===== -->
+<div class="notification" id="notification">
+    <span class="noti-icon">🔥</span>
+    <div class="noti-title">✦ <span class="highlight">KÍCH HOẠT</span> THÀNH CÔNG ✦</div>
+    <div class="noti-line"></div>
+    <div class="noti-sub">⚡ <span class="new1">NEW1</span> • AIMHEADTRICK 1.0 • HEADSHOT 100% ⚡</div>
+    <div class="noti-line"></div>
+    <div class="noti-status">✅ ĐÃ KÍCH HOẠT • SẴN SÀNG CHIẾN</div>
+</div>
+
+<!-- ===== CONTAINER CHÍNH ===== -->
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="title">AIMHEADTRICK 1.0</div>
+        <div class="subtitle">
+            <span class="highlight1">Admin ThuQuan</span> 
+            <span style="color:#445566;font-weight:400;">•</span> 
+            <span class="highlight2">Admin QuangKhai X Adr</span>
+        </div>
+        <div class="version">✦ OB53+ ULTIMATE ✦</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- NEWBUFF -->
+    <div class="newbuff">
+        <div class="label">✦ <span>NEWBUFF</span> ✦</div>
+        <div class="content">⚡ SUPPORT NEW1 ⚡</div>
+        <div class="support">🔥 <span class="new1">NEW1</span> • TỐI ƯU SHOT 2 VIÊN • HEADSHOT 100% 🔥</div>
+    </div>
+
+    <!-- BUTTON -->
+    <button class="btn-main" id="activateBtn" onclick="activate()">
+        <span class="btn-icon">▶</span> KÍCH HOẠT
+    </button>
+
+    <!-- ADMIN -->
+    <div class="admin">
+        <div class="name">
+            <span class="qk">✦ QuangKhai X Adr ✦</span>
+            <span style="color:#445566;font-weight:400;margin:0 8px;">•</span>
+            <span class="tq">✦ ThuQuan ✦</span>
+        </div>
+        <div class="role">⚡ ADMIN • ULTIMATE CONTROL ⚡</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="copyright">
+            <span class="qk">By QuangKhai☄️</span> 
+            <span style="color:#445566;">✧</span> 
+            <span class="tq">X ThuQuan⚡</span>
+            <br>
+            <span style="font-size:10px;color:#334455;">BẢN QUYỀN VÔ HẠN • ĐA CHIỀU KHÔNG GIAN</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    let isActivated = false;
+
+    function activate() {
+        // Nếu đã kích hoạt thì không làm gì
+        if (isActivated) return;
+        
+        isActivated = true;
+        
+        // Đổi nút
+        const btn = document.getElementById('activateBtn');
+        btn.classList.add('activated');
+        btn.innerHTML = '<span class="btn-icon">✅</span> ĐÃ KÍCH HOẠT';
+        
+        // Hiển thị thông báo
+        const noti = document.getElementById('notification');
+        noti.classList.add('show');
+        
+        // Tạo hiệu ứng nổ hoa
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => {
+                const sparkle = document.createElement('div');
+                const colors = ['#ffcc00', '#ff6b8a', '#00f0ff', '#00ff88', '#ff00cc', '#ffffff'];
+                sparkle.style.cssText = `
+                    position: fixed;
+                    width: ${Math.random() * 8 + 3}px;
+                    height: ${Math.random() * 8 + 3}px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    pointer-events: none;
+                    z-index: 999;
+                    box-shadow: 0 0 30px currentColor;
+                    animation: sparkleAnim ${Math.random() * 1 + 0.5}s ease-out forwards;
+                `;
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 2000);
+            }, i * 60);
+        }
+        
+        // Inject style cho animation sparkle
+        if (!document.getElementById('sparkleStyle')) {
+            const style = document.createElement('style');
+            style.id = 'sparkleStyle';
+            style.textContent = `
+                @keyframes sparkleAnim {
+                    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+                    50% { transform: scale(2.5) rotate(360deg); opacity: 0.8; }
+                    100% { transform: scale(0) rotate(720deg) translateY(-250px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Tự động ẩn thông báo sau 5 giây
+        setTimeout(() => {
+            noti.classList.remove('show');
+        }, 5000);
+        
+        // Console log
+        console.log('%c✦ QUANGKHAIXADR • 3M4 • AIMHEADTRICK 1.0 ✦', 'font-size:20px; font-weight:bold; color:#ffcc00;');
+        console.log('%c✅ ĐÃ KÍCH HOẠT THÀNH CÔNG!', 'font-size:16px; color:#00ff88;');
+        console.log('%c🔥 NEW1 • SHOT 2 VIÊN • HEADSHOT 100% 🔥', 'font-size:14px; color:#ff6b8a;');
+    }
+</script>
+
+</body>
+      </html>
